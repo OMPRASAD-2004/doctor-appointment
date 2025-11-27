@@ -1,0 +1,136 @@
+{% comment %} {{ form.name|add_class:"form-control" }} {% endcomment %}
+{% load widget_tweaks %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Patient</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(to right, #e0f7fa, #fff);
+      font-family: 'Segoe UI', sans-serif;
+      padding: 2rem;
+    }
+
+    .card {
+      border-radius: 1rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .btn-space {
+      margin-right: 0.5rem;
+    }
+
+    .form-control:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 0 0.2rem rgba(13,110,253,.25);
+    }
+
+    .log-section {
+      margin-top: 2rem;
+      background: #f8f9fa;
+      padding: 1rem 1.5rem;
+      border-left: 5px solid #0d6efd;
+      border-radius: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card p-4">
+      <h2 class="mb-4 text-primary">
+        <i class="fas fa-user-plus"></i> {% if form.instance.pk %}Edit{% else %}Add{% endif %} Patient
+      </h2>
+      {% comment %} {% load widget_tweaks %} {% endcomment %}
+      <form method="POST" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label for="id_name" class="form-label">Full Name</label>
+          {{ form.name|add_class:"form-control" }}
+          {% if form.name.errors %}
+            <div class="text-danger small">{{ form.name.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_age" class="form-label">Age</label>
+          {{ form.age|add_class:"form-control" }}
+          {% if form.age.errors %}
+            <div class="text-danger small">{{ form.age.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_email" class="form-label">Email Address</label>
+          {{ form.email|add_class:"form-control" }}
+          {% if form.email.errors %}
+            <div class="text-danger small">{{ form.email.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_photo" class="form-label">Profile Photo</label>
+          {{ form.photo|add_class:"form-control" }}
+          {% if form.photo.errors %}
+            <div class="text-danger small">{{ form.photo.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="id_report" class="form-label">Medical Report</label>
+          {{ form.report|add_class:"form-control" }}
+          {% if form.report.errors %}
+            <div class="text-danger small">{{ form.report.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <div class="mb-3 form-check">
+          {{ form.is_admitted|add_class:"form-check-input" }}
+          <label class="form-check-label" for="id_is_admitted">Admission Status</label>
+          {% if form.is_admitted.errors %}
+            <div class="text-danger small">{{ form.is_admitted.errors|striptags }}</div>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-space">
+          <i class="fas fa-save"></i> Submit
+        </button>
+        <a href="{% url 'Homepage' %}" class="btn btn-secondary">
+          <i class="fas fa-arrow-left"></i> Back
+        </a>
+      </form>
+    </div>
+
+    <!-- Patient Log Section (Example) -->
+    {% if form.instance.pk %}
+    <div class="log-section mt-4">
+      <h5><i class="fas fa-notes-medical text-info"></i> Patient Activity Log</h5>
+      <ul class="list-unstyled mt-2">
+        <li><strong>Patient ID:</strong> {{ form.instance.pk }}</li>
+        <li><strong>Name:</strong> {{ form.instance.name }}</li>
+        <li><strong>Email:</strong> {{ form.instance.email }}</li>
+        <li><strong>Admitted:</strong> {{ form.instance.is_admitted|yesno:"Yes,No" }}</li>
+        <li><strong>Last Updated:</strong> {{ form.instance.updated_at|date:"M d, Y H:i" }}</li>
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- JS for Bootstrap 5 -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

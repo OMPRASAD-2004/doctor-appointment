@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Patient List | OA Clinic{% endblock %}
+{% block content %}
+<h2>Registered Patients</h2>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Name</th><th>Age</th><th>Email</th><th>Admitted?</th>
+      <th>Photo</th><th>Report</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for patient in patients %}
+      <tr>
+        <td>{{ patient.name }}</td>
+        <td>{{ patient.age }}</td>
+        <td>{{ patient.email }}</td>
+        <td>{{ patient.is_admitted|yesno:"Yes,No" }}</td>
+        <td>
+          {% if patient.photo %}
+            <img src="{{ patient.photo.url }}" width="50" />
+          {% endif %}
+        </td>
+        <td>
+          {% if patient.report %}
+            <a href="{{ patient.report.url }}" download>Download</a>
+          {% endif %}
+        </td>
+        <td>
+          <a href="{% url 'edit_patient' patient.pk %}" class="btn btn-sm btn-primary">Edit</a>
+          <a href="{% url 'delete_patient' patient.pk %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete?')">Delete</a>
+          {% if patient.is_admitted %}
+            <a href="{% url 'discharge_patient' patient.pk %}" class="btn btn-sm btn-warning">Discharge</a>
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7">No patients</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a href="{% url 'add_patient' %}" class="btn btn-success">Add Patient</a>
+{% endblock %}
